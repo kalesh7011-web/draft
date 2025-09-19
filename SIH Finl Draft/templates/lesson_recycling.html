@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}Recycling{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('index') }}" class="back-btn">
+    <i class="fas fa-arrow-left me-2"></i>Back to Home
+</a>
+<div class="lesson-container">
+    <div class="lesson-header">
+        <h1><i class="fas fa-recycle me-2"></i> Recycling</h1>
+        <p class="mb-0">Learn how to properly recycle and reduce waste</p>
+        {% if completed %}
+        <span class="completed-badge mt-2"><i class="fas fa-check-circle me-1"></i> Completed</span>
+        {% endif %}
+    </div>
+
+    <div class="content-section">
+        <h3>Why Recycling Matters</h3>
+        <p>Recycling is the process of converting waste materials into new materials and objects. It's an alternative to conventional waste disposal that can save material and help lower greenhouse gas emissions.</p>
+        
+        <div class="text-center my-4">
+            <img src="https://pngimg.com/d/recycle_bin_PNG8.png" 
+                 alt="Recycling bins" class="img-fluid rounded" width="200" height="200">
+        </div>
+    </div>
+
+    <div class="content-section">
+        <h3>What Can Be Recycled?</h3>
+        <p>Not all materials are recyclable. Here's a quick guide:</p>
+        <ul>
+            <li><strong>Paper:</strong> Newspapers, magazines, office paper</li>
+            <li><strong>Cardboard:</strong> Boxes, packaging (flattened)</li>
+            <li><strong>Plastics:</strong> Bottles, containers (check local codes)</li>
+            <li><strong>Glass:</strong> Bottles and jars (clear, green, brown)</li>
+            <li><strong>Metals:</strong> Aluminum cans, tin cans</li>
+        </ul>
+        
+        <div class="alert alert-info">
+            <i class="fas fa-info-circle me-2"></i>
+            Always rinse containers before recycling to avoid contamination.
+        </div>
+    </div>
+
+    <div class="content-section">
+        <h3>The Recycling Process</h3>
+        <p>Recycling involves several steps:</p>
+        <ol>
+            <li><strong>Collection:</strong> Materials are collected from homes and businesses</li>
+            <li><strong>Processing:</strong> Materials are sorted, cleaned, and prepared</li>
+            <li><strong>Manufacturing:</strong> Recycled materials are made into new products</li>
+            <li><strong>Purchase:</strong> Consumers buy products made from recycled materials</li>
+        </ol>
+    </div>
+
+    <div class="content-section">
+        <h3>Reduce and Reuse First</h3>
+        <p>Remember that recycling is just one part of the waste hierarchy. Before recycling, consider:</p>
+        <ul>
+            <li><strong>Reducing</strong> your consumption</li>
+            <li><strong>Reusing</strong> items when possible</li>
+            <li><strong>Repairing</strong> broken items instead of replacing them</li>
+        </ul>
+        
+        <div class="text-center my-4">
+            <img src="https://static.vecteezy.com/system/resources/thumbnails/022/388/051/small_2x/world-environment-day-reduce-reuse-recycle-png.png" 
+                 alt="Reduce, reuse, recycle" class="img-fluid rounded" width="200" height="200">
+        </div>
+    </div>
+
+    <div class="text-center">
+        {% if completed %}
+        <a href="{{ url_for('take_quiz', quiz_id=1) }}" class="btn btn-success btn-lg">
+            <i class="fas fa-play-circle me-2"></i> Start Quiz
+        </a>
+        <p class="text-muted mt-3">🎉 Lesson completed! Take the quiz to earn more XP</p>
+        {% else %}
+        <button id="quiz-button" class="btn btn-success btn-lg" style="display: none;">
+            <i class="fas fa-play-circle me-2"></i> Start Quiz
+        </button>
+        <p class="text-muted mt-3">Scroll to the bottom of the lesson to unlock the quiz</p>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+    // Set lesson ID for the JavaScript
+    const LESSON_ID = 1;
+    const LESSON_TOPIC = 'recycling';
+</script>
+{% endblock %}

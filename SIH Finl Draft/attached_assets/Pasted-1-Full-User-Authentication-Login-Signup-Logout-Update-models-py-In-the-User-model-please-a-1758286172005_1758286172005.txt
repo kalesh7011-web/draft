@@ -1,0 +1,101 @@
+1. Full User Authentication (Login, Signup, Logout):
+
+Update models.py:
+
+In the User model, please add two methods:
+
+set_password(self, password): This method should take a password, hash it using werkzeug.security.generate_password_hash, and store it in the password_hash field.
+
+check_password(self, password): This method should take a password, hash it, and compare it against the stored password_hash, returning True or False.
+
+Create Forms:
+
+Create a new file forms.py to define WTForms classes for registration and login.
+
+RegistrationForm: should include username (StringField), email (StringField), password (PasswordField with EqualTo validator to confirm), and confirm_password (PasswordField).
+
+LoginForm: should include email (StringField) and password (PasswordField).
+
+Implement Routes in app.py:
+
+Signup Route (/signup):
+
+Create a new route that accepts both GET and POST requests.
+
+Use the RegistrationForm.
+
+If the form is submitted and valid, create a new User instance, set the password using your new set_password method, add it to the database session, and commit.
+
+Flash a success message to the user.
+
+Redirect the user to the login page.
+
+Handle errors, such as if the username or email is already taken.
+
+Login Route (/login):
+
+Create a new route that accepts both GET and POST requests.
+
+Use the LoginForm.
+
+If the form is valid, query the database for the user by email.
+
+If the user exists and the password is correct (using the check_password method), log the user in with flask_login.login_user().
+
+Redirect to the homepage (/).
+
+Flash an error message for invalid login attempts.
+
+Logout Route (/logout):
+
+Create a new /logout route that requires the user to be logged in.
+
+Use flask_login.logout_user() to log them out.
+
+Redirect to the homepage.
+
+Remove Mock Login:
+
+Delete the /mock_login and the old /login route from app.py.
+
+Create HTML Templates:
+
+templates/signup.html: Create a page with a form for user registration.
+
+templates/login.html: Create a page with a form for users to log in.
+
+Make sure these templates extend base.html and are styled to match the rest of the site.
+
+2. Leaderboard Feature:
+
+Leaderboard Route (/leaderboard):
+
+Create a new route in app.py.
+
+Query the User model to get all users.
+
+Sort the users in descending order based on their total_xp.
+
+Pass the sorted list of users to a new template.
+
+Leaderboard Template (templates/leaderboard.html):
+
+Create a new HTML file that extends base.html.
+
+Display the users in a ranked list or table.
+
+For each user, show their rank, username, and total XP.
+
+3. Update Navigation:
+
+Modify templates/base.html:
+
+In the navigation bar, add links to the "Leaderboard," "Login," and "Sign Up" pages.
+
+Use if current_user.is_authenticated to conditionally display links:
+
+If the user is logged in, show their username and a "Logout" link.
+
+If the user is logged out, show the "Login" and "Sign Up" links.
+
+Please make sure all new code is well-commented and fully integrated with the existing application structure.

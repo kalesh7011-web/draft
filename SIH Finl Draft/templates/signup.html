@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+
+{% block title %}Sign Up{% endblock %}
+
+{% block extra_css %}
+<style>
+    .auth-container {
+        max-width: 400px;
+        margin: 50px auto;
+        padding: 30px;
+        background: var(--bg-secondary);
+        border-radius: 15px;
+        box-shadow: var(--shadow);
+    }
+    
+    .auth-header {
+        text-align: center;
+        margin-bottom: 30px;
+        color: var(--text-primary);
+    }
+    
+    .auth-header i {
+        font-size: 3rem;
+        color: var(--success-color);
+        margin-bottom: 15px;
+    }
+    
+    .form-floating label {
+        color: var(--text-secondary);
+    }
+    
+    .form-control {
+        background-color: var(--bg-primary);
+        border-color: var(--border-color);
+        color: var(--text-primary);
+    }
+    
+    .form-control:focus {
+        background-color: var(--bg-primary);
+        border-color: var(--success-color);
+        color: var(--text-primary);
+        box-shadow: 0 0 0 0.2rem rgba(76, 175, 80, 0.25);
+    }
+    
+    .btn-success-custom {
+        background: linear-gradient(135deg, var(--success-color), var(--success-dark));
+        border: none;
+        border-radius: 50px;
+        padding: 12px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-success-custom:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(76, 175, 80, 0.3);
+    }
+    
+    .auth-footer {
+        text-align: center;
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border-color);
+    }
+    
+    .auth-footer a {
+        color: var(--success-color);
+        text-decoration: none;
+        font-weight: 500;
+    }
+    
+    .auth-footer a:hover {
+        color: var(--success-dark);
+        text-decoration: underline;
+    }
+    
+    .alert {
+        border-radius: 10px;
+        margin-bottom: 20px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-header">
+        <i class="fas fa-user-plus"></i>
+        <h2>Join EcoQuest</h2>
+        <p class="text-muted">Start your environmental learning journey</p>
+    </div>
+    
+    <!-- Display flash messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{% if category == 'error' %}danger{% else %}{{ category }}{% endif %} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    
+    <form method="POST" action="">
+        {{ form.hidden_tag() }}
+        
+        <div class="form-floating mb-3">
+            {{ form.username(class="form-control") }}
+            {{ form.username.label }}
+            {% if form.username.errors %}
+                <div class="text-danger small mt-1">
+                    {% for error in form.username.errors %}
+                        <div>{{ error }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+        
+        <div class="form-floating mb-3">
+            {{ form.email(class="form-control") }}
+            {{ form.email.label }}
+            {% if form.email.errors %}
+                <div class="text-danger small mt-1">
+                    {% for error in form.email.errors %}
+                        <div>{{ error }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+        
+        <div class="form-floating mb-3">
+            {{ form.password(class="form-control") }}
+            {{ form.password.label }}
+            {% if form.password.errors %}
+                <div class="text-danger small mt-1">
+                    {% for error in form.password.errors %}
+                        <div>{{ error }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+        
+        <div class="form-floating mb-3">
+            {{ form.confirm_password(class="form-control") }}
+            {{ form.confirm_password.label }}
+            {% if form.confirm_password.errors %}
+                <div class="text-danger small mt-1">
+                    {% for error in form.confirm_password.errors %}
+                        <div>{{ error }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+        
+        <div class="d-grid">
+            {{ form.submit(class="btn btn-success-custom btn-lg") }}
+        </div>
+    </form>
+    
+    <div class="auth-footer">
+        <p class="text-muted mb-0">
+            Already have an account? 
+            <a href="{{ url_for('login') }}">Sign in here</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,256 @@
+{% extends "base.html" %}
+
+{% block title %}Leaderboard{% endblock %}
+
+{% block extra_css %}
+<style>
+    .leaderboard-container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+    
+    .leaderboard-header {
+        text-align: center;
+        margin-bottom: 40px;
+        padding: 40px 20px;
+        background: linear-gradient(135deg, var(--success-color), var(--success-dark));
+        color: white;
+        border-radius: 15px;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .leaderboard-header::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: repeating-linear-gradient(
+            45deg,
+            transparent,
+            transparent 10px,
+            rgba(255,255,255,0.1) 10px,
+            rgba(255,255,255,0.1) 20px
+        );
+        animation: float 20s linear infinite;
+    }
+    
+    @keyframes float {
+        0% { transform: translateX(-50px) translateY(-50px); }
+        100% { transform: translateX(50px) translateY(50px); }
+    }
+    
+    .leaderboard-header h1 {
+        position: relative;
+        z-index: 1;
+        margin-bottom: 10px;
+        font-size: 2.5rem;
+        font-weight: bold;
+    }
+    
+    .leaderboard-header p {
+        position: relative;
+        z-index: 1;
+        opacity: 0.9;
+        margin: 0;
+        font-size: 1.1rem;
+    }
+    
+    .user-card {
+        background: var(--bg-secondary);
+        border-radius: 15px;
+        padding: 20px;
+        margin-bottom: 15px;
+        box-shadow: var(--shadow);
+        transition: all 0.3s ease;
+        border-left: 5px solid transparent;
+    }
+    
+    .user-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+    
+    .user-card.rank-1 {
+        border-left-color: #FFD700;
+        background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 193, 7, 0.1));
+    }
+    
+    .user-card.rank-2 {
+        border-left-color: #C0C0C0;
+        background: linear-gradient(135deg, rgba(192, 192, 192, 0.1), rgba(169, 169, 169, 0.1));
+    }
+    
+    .user-card.rank-3 {
+        border-left-color: #CD7F32;
+        background: linear-gradient(135deg, rgba(205, 127, 50, 0.1), rgba(184, 115, 51, 0.1));
+    }
+    
+    .rank-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        font-weight: bold;
+        font-size: 1.2rem;
+        margin-right: 15px;
+    }
+    
+    .rank-1 .rank-badge {
+        background: linear-gradient(135deg, #FFD700, #FFC107);
+        color: #333;
+    }
+    
+    .rank-2 .rank-badge {
+        background: linear-gradient(135deg, #C0C0C0, #A9A9A9);
+        color: #333;
+    }
+    
+    .rank-3 .rank-badge {
+        background: linear-gradient(135deg, #CD7F32, #B87333);
+        color: white;
+    }
+    
+    .rank-badge.default {
+        background: var(--bg-primary);
+        color: var(--text-primary);
+        border: 2px solid var(--border-color);
+    }
+    
+    .user-info {
+        display: flex;
+        align-items: center;
+        flex-grow: 1;
+    }
+    
+    .user-details h5 {
+        margin: 0;
+        color: var(--text-primary);
+        font-weight: 600;
+    }
+    
+    .user-stats {
+        display: flex;
+        gap: 15px;
+        margin-top: 5px;
+    }
+    
+    .stat-item {
+        display: flex;
+        align-items: center;
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+    }
+    
+    .stat-item i {
+        margin-right: 5px;
+        color: var(--success-color);
+    }
+    
+    .xp-display {
+        text-align: right;
+        color: var(--success-color);
+        font-weight: bold;
+        font-size: 1.4rem;
+    }
+    
+    .crown-icon {
+        color: #FFD700;
+        margin-left: 10px;
+        animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+        100% { transform: scale(1); }
+    }
+    
+    .no-users {
+        text-align: center;
+        color: var(--text-secondary);
+        font-style: italic;
+        margin-top: 40px;
+    }
+    
+    .back-home {
+        text-align: center;
+        margin-top: 30px;
+    }
+    
+    .current-user {
+        border: 2px solid var(--success-color);
+        background: linear-gradient(135deg, rgba(76, 175, 80, 0.1), rgba(46, 125, 50, 0.1));
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="leaderboard-container">
+    <div class="leaderboard-header">
+        <h1><i class="fas fa-trophy me-2"></i>EcoQuest Champions</h1>
+        <p>See who's leading the environmental impact charge!</p>
+    </div>
+    
+    {% if users %}
+        {% for user in users %}
+            <div class="user-card rank-{{ loop.index }} {% if current_user.is_authenticated and user.id == current_user.id %}current-user{% endif %}">
+                <div class="user-info">
+                    <div class="rank-badge {% if loop.index > 3 %}default{% endif %}">
+                        {% if loop.index == 1 %}
+                            <i class="fas fa-crown"></i>
+                        {% elif loop.index == 2 %}
+                            <i class="fas fa-medal"></i>
+                        {% elif loop.index == 3 %}
+                            <i class="fas fa-award"></i>
+                        {% else %}
+                            {{ loop.index }}
+                        {% endif %}
+                    </div>
+                    <div class="user-details">
+                        <h5>
+                            {{ user.username }}
+                            {% if loop.index == 1 %}
+                                <i class="fas fa-crown crown-icon"></i>
+                            {% endif %}
+                            {% if current_user.is_authenticated and user.id == current_user.id %}
+                                <span class="badge bg-success ms-2">You</span>
+                            {% endif %}
+                        </h5>
+                        <div class="user-stats">
+                            <div class="stat-item">
+                                <i class="fas fa-calendar-alt"></i>
+                                Joined {{ user.created_at.strftime('%b %Y') }}
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-star"></i>
+                                {% set lesson_count = user.completed_lessons|length %}
+                                {{ lesson_count }} lesson{{ 's' if lesson_count != 1 else '' }} completed
+                            </div>
+                        </div>
+                    </div>
+                    <div class="xp-display">
+                        <i class="fas fa-coins me-1"></i>{{ user.total_xp }} XP
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="no-users">
+            <i class="fas fa-users fa-3x mb-3"></i>
+            <p>No users on the leaderboard yet. Be the first to start learning!</p>
+        </div>
+    {% endif %}
+    
+    <div class="back-home">
+        <a href="{{ url_for('index') }}" class="btn btn-outline-success btn-lg">
+            <i class="fas fa-home me-2"></i>Back to Home
+        </a>
+    </div>
+</div>
+{% endblock %}
